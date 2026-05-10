@@ -63,7 +63,7 @@ To ensure structure trackID through each request added pino logger with pino-pre
 
 **Pro-Rate calculation logic** - 
 
-use pro-rate charges as it was mentioned, whether we should charge for exact minutes or round up to nearest hour. so I assumed and calculated on the basis of minutes.
+used pro-rate charges as it was mentioned, whether we should charge for exact minutes or round up to nearest hour. so I assumed and calculated on the basis of minutes.
 
 ## Tradeoffs
 
