@@ -6,8 +6,6 @@
 
 # 2 Working Prompts
 
-These prompts were highly effective because they established clear boundaries, specific constraints, and prevented the AI from making unwanted assumptions.
-
 ### 1. Scaffolding Prompt
 
 **Prompt used:**
@@ -15,7 +13,7 @@ These prompts were highly effective because they established clear boundaries, s
 
 > It generated boilerplate and initial structure quickly that i extend upon.
 
-### 2. The "Resilient Architecture" Prompt
+### 2. RETRY Logic
 
 **Prompt used:**
 
