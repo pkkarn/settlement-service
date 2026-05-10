@@ -1,0 +1,82 @@
+{
+	"info": {
+		"_postman_id": "d0f81d83-4a16-419b-abfc-f75e032db57b",
+		"name": "Settlement Service API",
+		"description": "Collection for testing the Idempotent Settlement Service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"health"
+					]
+				},
+				"description": "Basic ping to check if the server is running."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Submit Booking Event (Idempotent)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"event\": \"BookingCompleted\",\n    \"bookingId\": \"booking-12345\",\n    \"userId\": \"user-987\",\n    \"baseFareCents\": 1000,\n    \"includedUnits\": 100,\n    \"actualUnits\": 110,\n    \"scheduledEnd\": \"2026-05-10T10:00:00Z\",\n    \"actualEnd\": \"2026-05-10T11:30:00Z\",\n    \"preAuthId\": \"auth_abc123\",\n    \"preAuthAmountCents\": 50000\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/events/booking-completed",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"events",
+						"booking-completed"
+					]
+				},
+				"description": "Submit a booking. Try submitting this EXACT same payload multiple times to see the idempotency block duplicate charges!"
+			},
+			"response": []
+		},
+		{
+			"name": "3. Verify Saved Settlement",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/settlements/booking-12345",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"settlements",
+						"booking-12345"
+					]
+				},
+				"description": "Fetch the saved settlement from the local SQLite database."
+			},
+			"response": []
+		}
+	]
+}
