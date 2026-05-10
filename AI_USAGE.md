@@ -1,6 +1,10 @@
 # AI Usage
 
-## 2 Working Prompts
+## 1 AI Tools USED:
+
+- Antigravity IDE with Gemini 3.1 Pro model.(70%)
+
+# 2 Working Prompts
 
 These prompts were highly effective because they established clear boundaries, specific constraints, and prevented the AI from making unwanted assumptions.
 
